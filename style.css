@@ -1,8 +1,11 @@
-/* Grundlegende Einstellungen für gute Lesbarkeit */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Verdana', sans-serif; /* Serifenlose Schrift ist leichter zu lesen */
-    background-color: #f0f4f8;
-    color: #333;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f0f4f3;
+    color: #263238;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,89 +15,334 @@ body {
 }
 
 .container {
-    max-width: 600px;
+    max-width: 620px;
     width: 100%;
     text-align: center;
 }
 
-/* Das Karten-Design */
 .card {
-    background: white;
-    padding: 40px 20px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
+    background: #fff;
+    padding: 32px 24px;
+    border: 1px solid #e1e9e6;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(25, 55, 48, 0.08);
 }
 
-h1 { color: #2c3e50; margin-bottom: 20px; }
-h2 { color: #34495e; }
-p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px; }
+h1, h2 {
+    color: #183f39;
+}
 
-/* Buttons groß und klickbar machen */
-.btn {
-    padding: 15px 30px;
-    font-size: 1.2rem;
-    border: none;
-    border-radius: 10px;
+h1 {
+    margin: 14px 0;
+}
+
+h2 {
+    margin-top: 10px;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+.eyebrow {
+    color: #55706b;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #d9eee6;
+    color: #087c68;
+    font-size: 2.8rem;
+    font-weight: bold;
+}
+
+.btn, .choice, .icon-btn {
+    border: 0;
+    border-radius: 12px;
     cursor: pointer;
-    transition: transform 0.1s;
+    font: inherit;
+    transition: transform 0.1s, background-color 0.15s;
 }
 
-.btn:active { transform: scale(0.95); }
-
-.primary { background-color: #3498db; color: white; }
-.success { background-color: #2ecc71; color: white; font-weight: bold; font-size: 1.4rem; }
-.disabled { background-color: #bdc3c7; cursor: not-allowed; }
-
-/* Eingabefeld */
-input {
-    padding: 15px;
-    font-size: 1.2rem;
-    border: 2px solid #bdc3c7;
-    border-radius: 10px;
-    width: 80%;
-    text-align: center;
+.btn {
+    padding: 15px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
 }
 
-/* Icons für Aufgabe 3 */
+.btn:active, .choice:active, .icon-btn:active {
+    transform: scale(0.97);
+}
+
+.primary {
+    background: #128c7e;
+    color: white;
+}
+
+.primary:hover {
+    background: #075e54;
+}
+
+.call-screen {
+    padding: 24px 18px 20px;
+    border: 1px solid #e0ebe7;
+    border-radius: 14px;
+    background: #f8fbfa;
+}
+
+.call-brand {
+    margin-bottom: 30px;
+    color: #55706b;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.call-stage {
+    min-height: 1.5em;
+    margin: 0 0 4px;
+    color: #087c68;
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.call-subtitle {
+    min-height: 1.6em;
+    margin-bottom: 28px;
+    color: #5d6d69;
+}
+
+.answer-panel label {
+    margin: 0 0 12px;
+    color: #425650;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.swipe-track {
+    position: relative;
+    width: 72px;
+    height: 184px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #d5e3de;
+    border-radius: 36px;
+    background: #e9f1ee;
+}
+
+.swipe-direction {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #74847f;
+    font-size: 1.5rem;
+    pointer-events: none;
+}
+
+.swipe-slider {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 70px;
+    height: 182px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 36px;
+    appearance: none;
+    background: transparent;
+    writing-mode: vertical-lr;
+    direction: ltr;
+    cursor: ns-resize;
+    touch-action: none;
+}
+
+.swipe-slider::-webkit-slider-runnable-track {
+    width: 70px;
+    height: 182px;
+    background: transparent;
+}
+
+.swipe-slider::-moz-range-track {
+    width: 70px;
+    height: 182px;
+    background: transparent;
+}
+
+.swipe-slider::-webkit-slider-thumb {
+    width: 48px;
+    height: 48px;
+    appearance: none;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #128c7e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.swipe-slider::-moz-range-thumb {
+    width: 42px;
+    height: 42px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #128c7e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.answer-fallback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: transparent;
+    color: #087c68;
+    font-size: 0.95rem;
+}
+
+.answer-fallback:hover {
+    background: #e9f1ee;
+}
+
+.answer-list {
+    display: grid;
+    gap: 12px;
+}
+
+.choice {
+    width: 100%;
+    padding: 16px;
+    background: #f0f5f4;
+    color: #263238;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.choice:hover, .icon-btn:hover {
+    background: #dcece8;
+}
+
+.small-note {
+    color: #53656a;
+    font-size: 0.95rem;
+}
+
 .icon-grid {
     display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 10px;
+    justify-content: center;
+    gap: 14px;
 }
 
 .icon-btn {
-    background: #ecf0f1;
-    border: 2px solid #bdc3c7;
-    border-radius: 15px;
-    padding: 20px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    flex: 1;
-    min-width: 100px;
+    min-width: 82px;
+    padding: 14px;
+    background: #f0f5f4;
+    font-size: 2rem;
 }
 
-.icon-btn:hover { background: #d5dbdb; }
+.feedback {
+    margin: 18px 0 0;
+    color: #a33b2c;
+    font-weight: bold;
+}
 
-.error { color: #e74c3c; font-weight: bold; }
+label {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+}
 
-/* Zertifikat Styling */
-.certificate .border {
-    border: 5px double #f1c40f; /* Goldener Rand */
-    padding: 20px;
+input {
+    display: block;
+    width: 100%;
+    margin: 0 auto 18px;
+    padding: 15px;
+    border: 2px solid #aebfbb;
     border-radius: 10px;
+    font: inherit;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+input:focus-visible, button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background: #b7c5c2;
+    color: #344542;
+    cursor: not-allowed;
+}
+
+.certificate .border {
+    border: 5px double #d5a928;
+    padding: 22px;
+    border-radius: 12px;
     background: #fffdf0;
 }
-.certificate h1 { color: #d35400; }
-.certificate h2 { font-size: 2.5rem; color: #2c3e50; text-transform: uppercase; margin: 10px 0; }
-.signature { margin-top: 30px; font-style: italic; color: #7f8c8d; }
 
-/* Hilfsklassen zum Ein/Ausblenden */
-.hidden { display: none; }
-.active { display: block; animation: fadeIn 0.5s; }
+.certificate h1 {
+    color: #a64b18;
+}
+
+.certificate h2 {
+    margin: 10px 0;
+    color: #263238;
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.certificate hr {
+    border: 0;
+    border-top: 1px solid #dccb92;
+    margin: 20px 0;
+}
+
+.signature {
+    margin: 24px 0 0;
+    color: #65777b;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.restart {
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 28px 18px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

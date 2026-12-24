@@ -1,52 +1,90 @@
-// Funktion zum Wechseln der Ansicht
+let callCount = 1;
+let callState = 'incoming';
+
 function nextStep(stepId) {
-    // Alle Karten verstecken
-    const cards = document.querySelectorAll('.card');
-    cards.forEach(card => {
+    document.querySelectorAll('.card').forEach(card => {
         card.classList.remove('active');
         card.classList.add('hidden');
     });
 
-    // Die gewünschte Karte anzeigen
     const nextCard = document.getElementById(stepId);
     nextCard.classList.remove('hidden');
     nextCard.classList.add('active');
 }
 
-// Prüfen, ob im Textfeld etwas steht
-function checkInput() {
-    const input = document.getElementById('omaName').value;
-    const btn = document.getElementById('btn-name');
-    
-    if (input.trim().length > 0) {
-        btn.disabled = false;
-        btn.classList.remove('disabled');
-    } else {
-        btn.disabled = true;
-        btn.classList.add('disabled');
+function handleCallSwipe(slider) {
+    if (Number(slider.value) <= 0) {
+        answerCall();
     }
 }
 
-// Namen speichern und zu Schritt 3 gehen
-function saveName() {
-    const name = document.getElementById('omaName').value;
-    // Namen in das Zertifikat schreiben
-    document.getElementById('cert-name').innerText = name;
-    nextStep('step-3');
+function resetCallSwipe(slider) {
+    if (callState === 'incoming' && Number(slider.value) > 0) {
+        slider.value = 100;
+    }
 }
 
-// Falsche Antwort bei Aufgabe 3
-function wrongAnswer() {
-    const errorMsg = document.getElementById('error-msg');
-    errorMsg.classList.remove('hidden');
+function answerCall() {
+    if (callState !== 'incoming') {
+        return;
+    }
+
+    document.getElementById('answer-panel').classList.add('hidden');
+    const stage = document.getElementById('call-stage');
+    const subtitle = document.getElementById('call-subtitle');
+
+    if (callCount === 1) {
+        callState = 'first-connected';
+        stage.textContent = 'Verbunden';
+        subtitle.textContent = '„Heidi? Ich wollte dir nur kurz was sagen …“';
+
+        window.setTimeout(() => {
+            callState = 'first-ended';
+            stage.textContent = 'Aufgelegt';
+            subtitle.textContent = 'Der Anruf wurde beendet.';
+        }, 1400);
+
+        window.setTimeout(() => {
+            callCount = 2;
+            callState = 'incoming';
+            stage.textContent = 'Eingehender Anruf · Rückruf';
+            subtitle.textContent = 'ruft dich erneut an';
+            const slider = document.getElementById('call-slider');
+            slider.value = 100;
+            document.getElementById('answer-panel').classList.remove('hidden');
+        }, 3000);
+        return;
+    }
+
+    nextStep('step-1');
 }
 
-// Quiz beenden und Zertifikat zeigen
+function wrongAnswer(messageId) {
+    document.getElementById(messageId).classList.remove('hidden');
+}
+
+function finishWeightTask() {
+    nextStep('step-2');
+}
+
 function finishQuiz() {
-    // Datum setzen
-    const today = new Date();
-    document.getElementById('date').innerText = today.toLocaleDateString('de-DE');
-    
-    // Konfetti-Effekt (optional, einfach simuliert durch Zertifikat anzeigen)
+    nextStep('step-name');
+}
+
+function checkInput() {
+    const name = document.getElementById('omaName').value.trim();
+    document.getElementById('btn-name').disabled = name.length === 0;
+}
+
+function saveName(event) {
+    event.preventDefault();
+    const name = document.getElementById('omaName').value.trim();
+    if (!name) {
+        document.getElementById('omaName').focus();
+        return;
+    }
+
+    document.getElementById('cert-name').textContent = name;
+    document.getElementById('date').textContent = new Date().toLocaleDateString('de-DE');
     nextStep('step-cert');
 }
