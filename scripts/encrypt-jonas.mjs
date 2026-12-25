@@ -5,11 +5,11 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pagePath = path.join(root, "jonas", "index.html");
-const sourcePath = path.join(root, "jonas", "source.html");
-const encryptedPath = path.join(root, "jonas", "content.enc.json");
-const unlockPath = path.join(root, "jonas", "unlock.html");
-const marker = '<meta name="jonas-protected" content="true">';
+const pagePath = path.join(root, "games", "index.html");
+const sourcePath = path.join(root, "games", "source.html");
+const encryptedPath = path.join(root, "games", "content.enc.json");
+const unlockPath = path.join(root, "games", "unlock.html");
+const marker = '<meta name="games-protected" content="true">';
 const iterations = 600_000;
 
 function readHidden(prompt) {
@@ -91,7 +91,7 @@ async function main() {
     let source;
     try {
       await readFile(sourcePath);
-      throw new Error("jonas/source.html existiert bereits; sie wird nicht überschrieben.");
+      throw new Error("games/source.html existiert bereits; sie wird nicht überschrieben.");
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
     }
@@ -99,7 +99,7 @@ async function main() {
     const payload = JSON.parse(await readFile(encryptedPath, "utf8"));
     const html = decryptHtml(payload, password);
     await writeFile(sourcePath, html, { flag: "wx" });
-    console.log("Entschlüsselte Datei lokal erstellt: jonas/source.html");
+    console.log("Entschlüsselte Datei lokal erstellt: games/source.html");
     return;
   }
 
