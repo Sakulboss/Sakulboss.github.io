@@ -23,6 +23,8 @@ jobs:
         with:
           submodules: recursive
           token: ${{ secrets.SUBMODULES_TOKEN }}
+      - name: Update submodules to latest commits
+        run: git submodule update --init --remote --recursive
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
