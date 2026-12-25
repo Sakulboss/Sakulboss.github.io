@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e54">
+    <title>Heidis WhatsApp-Mission</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section id="step-intro" class="card active" aria-labelledby="intro-title">
+            <div class="call-screen">
+                <p class="call-brand">WhatsApp-Anruf</p>
+                <div class="avatar" aria-hidden="true">L</div>
+                <p id="call-stage" class="call-stage" aria-live="polite">Eingehender Anruf · 1 von 2</p>
+                <h1 id="intro-title">Lukas</h1>
+                <p id="call-subtitle" class="call-subtitle">ruft dich an</p>
+                <div id="answer-panel" class="answer-panel">
+                    <label for="call-slider">Zum Annehmen nach oben wischen</label>
+                    <div class="swipe-track">
+                        <span class="swipe-direction" aria-hidden="true">↑</span>
+                        <input id="call-slider" class="swipe-slider" type="range" min="0" max="100" step="5" value="100" aria-label="Zum Annehmen nach oben wischen" oninput="handleCallSwipe(this)" onchange="resetCallSwipe(this)">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="step-1" class="card hidden" aria-labelledby="weight-title">
+            <p class="eyebrow">Aufgabe 1 · Im Gespräch mit Lukas</p>
+            <h2 id="weight-title">„Heidi, wie nehme ich ab, ohne dass es auffällt?“</h2>
+            <p>Eine Freundin sucht eine Ausrede für ihre Waage. Welche Antwort soll sie ihr geben?</p>
+            <p class="small-note">Keine Sorge: Hier gibt's keine echten Gewichtsangaben. Die Waage ist nur Teil des Witzes.</p>
+            <div class="answer-list">
+                <button class="choice" onclick="wrongAnswer('weight-error')">„Die Waage war heute bestimmt im Energiesparmodus.“</button>
+                <button class="choice" onclick="wrongAnswer('weight-error')">„Das ist nicht mein Gewicht, das ist mein Kuchen-Passwort.“</button>
+                <button class="choice" onclick="finishWeightTask()">„Ich stelle sie auf Flugmodus – dann kann sie nichts mehr wiegen.“</button>
+            </div>
+            <p id="weight-error" class="feedback hidden" aria-live="polite">Gute Ausrede, aber die Waage deiner Freundin lässt sich nicht so leicht täuschen. Versuch's nochmal!</p>
+        </section>
+
+        <section id="step-2" class="card hidden" aria-labelledby="emoji-title">
+            <p class="eyebrow">Aufgabe 2 · WhatsApp-Reaktion</p>
+            <h2 id="emoji-title">Nachricht von deiner Freundin</h2>
+            <p>„Ich habe meine Waage auf Flugmodus gestellt. Jetzt zeigt sie gar nichts mehr an!“</p>
+            <p>Welche Reaktion passt am besten zu ihrem Scherz?</p>
+            <div class="icon-grid" aria-label="Reaktion auswählen">
+                <button class="icon-btn" aria-label="Lachen" onclick="finishQuiz()">😂</button>
+                <button class="icon-btn" aria-label="Daumen hoch" onclick="wrongAnswer('emoji-error')">👍</button>
+                <button class="icon-btn" aria-label="Mobilfunkempfang" onclick="wrongAnswer('emoji-error')">📶</button>
+            </div>
+            <p id="emoji-error" class="feedback hidden" aria-live="polite">Der Flugmodus war natürlich nur ein Scherz. Wähle eine passende Reaktion!</p>
+        </section>
+
+        <section id="step-name" class="card hidden" aria-labelledby="name-title">
+            <p class="eyebrow">Aufgabe 3 · Nachricht beantworten</p>
+            <h2 id="name-title">Wer schreibt der Freundin?</h2>
+            <p>Sie fragt: „Von wem kam der gute Rat?“ Trage deinen Vornamen ein und sende die Antwort ab.</p>
+            <form onsubmit="saveName(event)">
+                <label for="omaName">Vorname:</label>
+                <input type="text" id="omaName" placeholder="Vorname eingeben" autocomplete="given-name" maxlength="40" required oninput="checkInput()">
+                <button id="btn-name" class="btn primary" type="submit" disabled>Antwort senden</button>
+            </form>
+        </section>
+
+        <section id="step-cert" class="card certificate hidden" aria-labelledby="cert-heading">
+            <div class="border">
+                <p class="eyebrow">Offiziell inoffiziell</p>
+                <h1 id="cert-heading">🎉 Mission erfüllt! 🎉</h1>
+                <p>Hiermit wird bestätigt, dass</p>
+                <h2 id="cert-name">Heidi</h2>
+                <p>Lukas' Gesundheitsfrage mit einem verantwortungsvollen Rat und seine Kuchenfrage mit der passenden Reaktion beantwortet hat.</p>
+                <hr>
+                <p class="small-note">Sonderauszeichnung: <strong>Heidi mit Ehrenstatus – inklusive 1 Jahr PC-Hilfe von Lukas</strong></p>
+                <p class="signature">Ausgestellt am: <span id="date"></span></p>
+            </div>
+            <button class="btn primary restart" onclick="location.reload()">Nochmal anrufen lassen</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
