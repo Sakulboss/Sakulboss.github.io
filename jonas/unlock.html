@@ -43,15 +43,22 @@
       submitButton.disabled = true;
       passwordInput.disabled = true;
       status.textContent = "Inhalt wird entschlüsselt …";
+      let stage = "loading";
 
       try {
+        if (!globalThis.crypto?.subtle) {
+          stage = "crypto";
+          throw new Error("Web Crypto is unavailable.");
+        }
         const response = await fetch(new URL("content.enc.json", document.baseURI), { cache: "no-store" });
-        if (!response.ok) throw new Error("Verschlüsselte Datei konnte nicht geladen werden.");
+        if (!response.ok) throw new Error(`Encrypted file request failed: ${response.status}`);
         const payload = await response.json();
+        stage = "format";
         if (payload.version !== 1 || payload.kdf !== "PBKDF2-SHA-256" || payload.cipher !== "AES-256-GCM") {
           throw new Error("Nicht unterstütztes Verschlüsselungsformat.");
         }
 
+        stage = "decrypt";
         const keyMaterial = await crypto.subtle.importKey(
           "raw",
           new TextEncoder().encode(passwordInput.value),
@@ -76,12 +83,21 @@
           key,
           authenticatedCiphertext
         );
+        stage = "render";
         const html = new TextDecoder("utf-8", { fatal: true }).decode(plaintext);
         document.open();
         document.write(html);
         document.close();
-      } catch {
-        status.textContent = "Entschlüsselung fehlgeschlagen. Prüfe das Passwort und versuche es erneut.";
+      } catch (error) {
+        console.error(`Jonas unlock failed during ${stage}:`, error);
+        const messages = {
+          loading: "Die verschlüsselte Datei konnte nicht geladen werden.",
+          format: "Die verschlüsselte Datei hat ein ungültiges Format.",
+          decrypt: "Passwort falsch oder verschlüsselte Datei beschädigt.",
+          render: "Der Inhalt wurde entschlüsselt, konnte aber nicht angezeigt werden.",
+          crypto: "Zum Entschlüsseln wird ein aktueller Browser über HTTPS benötigt."
+        };
+        status.textContent = messages[stage];
         passwordInput.value = "";
         passwordInput.disabled = false;
         submitButton.disabled = false;
